@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ef">
+  <meta name="description" content="Register for a college creative technology event workshop.">
+  <title>Event registration — Campus Events</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#main" aria-label="Campus Events home"><span class="brand-mark" aria-hidden="true">C</span><span>CAMPUS<br>EVENTS</span></a>
+    <p class="header-note">STUDENT LIFE <span aria-hidden="true">/</span> EVENTS</p>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> CAMPUS EVENT · REGISTRATION OPEN</p>
+      <h1 id="page-title">Make room<br>for <em>what’s next.</em></h1>
+      <p class="intro-copy">A day to make, explore, and meet people who are curious about what technology can do. Choose a workshop and save your place.</p>
+      <div class="event-details" aria-label="Event details"><span>◷ &nbsp;DATE TO BE ANNOUNCED</span><span>⌖ &nbsp;COLLEGE CAMPUS</span><span>↗ &nbsp;3 WORKSHOP OPTIONS</span></div>
+      <div class="decor-orbit" aria-hidden="true"><span>✳</span></div>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <div class="form-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2 id="form-heading">Save your seat<span>.</span></h2></div><p class="required-note"><span aria-hidden="true">*</span> Required fields</p></div>
+      <form id="registration-form" novalidate>
+        <div class="field-grid">
+          <div class="field" data-field="name">
+            <label for="full-name">Full name <span class="required" aria-hidden="true">*</span></label>
+            <input id="full-name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint name-error">
+            <p class="hint" id="name-hint">Use the name you go by at college.</p>
+            <p class="error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="email">
+            <label for="email">College email <span class="required" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-hint email-error">
+            <p class="hint" id="email-hint">We’ll use this for event updates.</p>
+            <p class="error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="phone">
+            <label for="phone">Phone number <span class="required" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required aria-describedby="phone-hint phone-error">
+            <p class="hint" id="phone-hint">Enter 10 digits, without spaces or country code.</p>
+            <p class="error" id="phone-error" aria-live="polite"></p>
+          </div>
+          <div class="field" data-field="year">
+            <label for="year">Year of study <span class="required" aria-hidden="true">*</span></label>
+            <select id="year" name="year" required aria-describedby="year-hint year-error">
+              <option value="">Choose your year</option>
+              <option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option><option>Postgraduate</option>
+            </select>
+            <p class="hint" id="year-hint">Select your current year.</p>
+            <p class="error" id="year-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <fieldset class="workshop-group" aria-describedby="workshop-hint workshop-error">
+          <legend>Choose a workshop <span class="required" aria-hidden="true">*</span></legend>
+          <p class="hint" id="workshop-hint">Pick one session to attend.</p>
+          <div class="workshop-options">
+            <label class="workshop-option"><input type="radio" name="workshop" value="AI & Everyday Ideas" required><span class="radio-ui" aria-hidden="true"></span><span class="option-copy"><strong>AI &amp; Everyday Ideas</strong><small>Explore practical ways to work with AI.</small></span><span class="option-time">11:00 AM</span></label>
+            <label class="workshop-option"><input type="radio" name="workshop" value="Designing for People" required><span class="radio-ui" aria-hidden="true"></span><span class="option-copy"><strong>Designing for People</strong><small>Turn a real problem into a clearer experience.</small></span><span class="option-time">1:00 PM</span></label>
+            <label class="workshop-option"><input type="radio" name="workshop" value="Build a Web Page" required><span class="radio-ui" aria-hidden="true"></span><span class="option-copy"><strong>Build a Web Page</strong><small>Make a small idea work in the browser.</small></span><span class="option-time">2:30 PM</span></label>
+          </div>
+          <p class="error" id="workshop-error" aria-live="polite"></p>
+        </fieldset>
+
+        <div class="terms-field" data-field="terms">
+          <input id="terms" name="terms" type="checkbox" required aria-describedby="terms-hint terms-error">
+          <label for="terms">I agree to the event terms and understand that my registration details will be used to coordinate this event. <span class="required" aria-hidden="true">*</span></label>
+          <p class="hint" id="terms-hint">Your information is for event coordination only.</p>
+          <p class="error" id="terms-error" aria-live="polite"></p>
+        </div>
+
+        <div class="form-footer"><p><span aria-hidden="true">↳</span> You can review your choices before you finish.</p><button type="submit">Register for the event <span aria-hidden="true">↗</span></button></div>
+      </form>
+      <section class="success-panel" id="success-panel" tabindex="-1" aria-labelledby="success-heading" hidden>
+        <p class="success-icon" aria-hidden="true">✓</p><p class="eyebrow">REGISTRATION COMPLETE</p><h2 id="success-heading">You’re on the list<span>.</span></h2><p class="success-copy">Thanks for registering. Here’s a summary of your selection:</p>
+        <dl class="summary-list"><div><dt>Name</dt><dd id="summary-name"></dd></div><div><dt>Email</dt><dd id="summary-email"></dd></div><div><dt>Phone</dt><dd id="summary-phone"></dd></div><div><dt>Year</dt><dd id="summary-year"></dd></div><div><dt>Workshop</dt><dd id="summary-workshop"></dd></div></dl>
+        <p class="success-foot">This demo confirms your selection on this page. It does not send or store your details.</p>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">C</span><span>CAMPUS<br>EVENTS</span></a><p>CURIOUS MINDS, MAKING THINGS HAPPEN.</p><a class="back-top" href="#main">BACK TO TOP ↑</a></footer>
+</body>
+</html>
